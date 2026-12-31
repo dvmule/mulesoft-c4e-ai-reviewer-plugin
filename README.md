@@ -134,3 +134,9 @@ Active, non-expired waivers automatically downgrade matching findings to **WAIVE
 | **HTTP 401 Unauthorized** | Check **Window -> Preferences -> C4E AI Reviewer** and verify your `X-API-Key` has no extra spaces. |
 | **Report folder not visible in Studio** | Right-click your Mule project in Package Explorer and press **F5 (Refresh)**, then check `review-reports/`. |
 | **First request takes ~45 seconds** | Normal cold-start wake-up on free cloud hosting; wait for the progress bar in the bottom-right corner of Studio to finish. |
+
+## Data Persistence Note (Render Free Tier)
+
+By default, the backend stores review history and dashboard metrics in a server:
+
+* **Hosted on Render (Free Tier):** Render’s free web service uses an **ephemeral filesystem** and spins down after 15 minutes of inactivity. Whenever the service sleeps, restarts, or redeploys, the local SQLite database resets and previous days' dashboard entries are cleared.
